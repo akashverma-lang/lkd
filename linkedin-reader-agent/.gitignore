@@ -1,0 +1,14 @@
+# secrets & sessions — the LinkedIn session cookie lives in browser_profile/
+.env
+browser_profile/
+chroma_data/
+*.db
+
+# python
+__pycache__/
+.venv/
+*.pyc
+
+# node
+node_modules/
+dist/

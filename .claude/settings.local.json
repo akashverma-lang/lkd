@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python -m compileall -q d:\\\\project_x\\\\linkedin-reader-agent\\\\backend)",
+      "PowerShell(if \\($?\\) { \"ALL BACKEND FILES COMPILE OK\" })",
+      "PowerShell(python -c \"import fastapi, sqlalchemy, pydantic_settings; print\\('deps present'\\)\")",
+      "PowerShell(d:\\\\project_x\\\\linkedin-reader-agent\\\\backend\\\\.venv\\\\Scripts\\\\python.exe -c \"import fastapi, sqlalchemy, pydantic_settings, alembic, httpx, bs4; print\\('core deps OK'\\)\")",
+      "PowerShell(d:\\\\project_x\\\\linkedin-reader-agent\\\\backend\\\\.venv\\\\Scripts\\\\python.exe -c \"import litellm, chromadb, playwright; print\\('heavy deps OK'\\)\")",
+      "Bash(seq 1 30)",
+      "Bash(curl -s -m 2 http://localhost:8765/healthz)",
+      "Bash(break)",
+      "Bash(sleep 2)",
+      "PowerShell($ok = $false; foreach \\($i in 1..20\\) { try { $r = Invoke-RestMethod -Uri http://localhost:8765/healthz -TimeoutSec 2; $ok = $true; break } catch { Start-Sleep -Seconds 2 } }; if \\($ok\\) { \"healthz: $\\($r | ConvertTo-Json -Compress\\)\"; \"models: $\\(\\(Invoke-RestMethod http://localhost:8765/models\\) | ConvertTo-Json -Compress\\)\"; \"quota: $\\(\\(Invoke-RestMethod http://localhost:8765/quota\\) | ConvertTo-Json -Compress\\)\" } else { \"API did not come up\" })",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)"
+    ]
+  }
+}
